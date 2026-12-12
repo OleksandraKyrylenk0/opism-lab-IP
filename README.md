@@ -402,17 +402,12 @@ root@pc:/lab/work#
 
 | Адреса | Результат `ping` | Помилка `curl` і `total` | Останній крок `traceroute` | Хто надіслав ICMP | Спосіб поведінки |
 |---|---|---|---|---|---|
-| T1 | Time to live exceeded (три рази)| curl: (7) Failed to connect to 192.0.2.190 port 80 after 0 ms: Couldn't connect to server
-code=000 total=0.000320| 6) 100.85.203.169  0.027 ms| 100.85.203.169(isp) | Петля маршрутизації — пакети ходять по колу між isp і srv, доки TTL не впаде до 0.|
-| T2 | 3 packets transmitted, 3 received, 0% packet loss| time 2032ms
-code=200(Помилки немає) total=0.001333| 3)203.0.113.75  0.034 ms| 203.0.113.75 (сам вузол T2)| Штатна робота — вузол доступний; відповідають і ping і вебсервер|
-| T3 | 3 packets transmitted, 0 received, +3 errors, 100% packet loss|curl: (7) Failed to connect to 203.0.113.144 port 80 after 0 ms: Couldn't connect to server
-code=000 total=0.000194 |3)100.85.203.169  0.023 ms !X | 100.85.203.169 (isp)| Блокування фаєрволом (фільтрація) на isp (прапорець !X — заборонено адміністратором)|
-| T4 | 3 packets transmitted, 0 received, 100% packet loss|curl: (28) Failed to connect to 203.0.113.88 port 80 after 5002 ms: Timeout was reached
-code=000 total=5.002598 |6) * |відповіді немає | Мовчазне відкидання пакетів («чорна діра») після isp — без ICMP-помилки curl чекає до тайм-ауту (5с)|
+| T1 | Time to live exceeded (три рази)| curl: (7) Failed to connect to 192.0.2.190 port 80 after 0 ms: Couldn't connect to server<br>code=000 total=0.000320| 6) 100.85.203.169  0.027 ms| 100.85.203.169(isp) | Петля маршрутизації — пакети ходять по колу між isp і srv, доки TTL не впаде до 0.|
+| T2 | 3 packets transmitted, 3 received, 0% packet loss| time 2032ms<br>code=200(Помилки немає) total=0.001333| 3)203.0.113.75  0.034 ms| 203.0.113.75 (сам вузол T2)| Штатна робота — вузол доступний; відповідають і ping і вебсервер|
+| T3 | 3 packets transmitted, 0 received, +3 errors, 100% packet loss|curl: (7) Failed to connect to 203.0.113.144 port 80 after 0 ms: Couldn't connect to server<br>code=000 total=0.000194 |3)100.85.203.169  0.023 ms !X | 100.85.203.169 (isp)| Блокування фаєрволом (фільтрація) на isp (прапорець !X — заборонено адміністратором)|
+| T4 | 3 packets transmitted, 0 received, 100% packet loss|curl: (28) Failed to connect to 203.0.113.88 port 80 after 5002 ms: Timeout was reached<br>code=000 total=5.002598 |6) * |відповіді немає | Мовчазне відкидання пакетів («чорна діра») після isp — без ICMP-помилки curl чекає до тайм-ауту (5с)|
 | T5 |3 packets transmitted, 0 received, 100% packet loss |code=200 total=0.001261 |3)203.0.113.104  0.031 ms | - |Сервер працює, але блокує ICMP (ping); HTTP-сервіс доступний (code=200) хоча ping не проходить |
-| T6 | 3 packets transmitted, 0 received, +3 errors, 100% packet loss| curl: (7) Failed to connect to 203.0.113.134 port 80 after 3060 ms: Couldn't connect to server
-code=000 total=3.059239| 6)*| 100.85.203.169 (isp)|Вузол у підключеній мережі не відповідає; isp шукає хост у локальній підмережі десь  приблизно 3с, не знаходить і повертає помилку |
+| T6 | 3 packets transmitted, 0 received, +3 errors, 100% packet loss| curl: (7) Failed to connect to 203.0.113.134 port 80 after 3060 ms: Couldn't connect to server<br>code=000 total=3.059239| 6)*| 100.85.203.169 (isp)|Вузол у підключеній мережі не відповідає; isp шукає хост у локальній підмережі десь  приблизно 3с, не знаходить і повертає помилку |
 
 Маршрут, що спричиняє петлю (рядок з `lg … route`):192.0.2.0/24 via 203.0.113.26 dev dc0 (з виводу lg isp route у кроці 1.4)
 
